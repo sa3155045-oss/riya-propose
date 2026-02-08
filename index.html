@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Propose Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg,#ff416c,#ff4b2b);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* Intro Screen */
+#intro{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: linear-gradient(135deg,#000000,#ff416c);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    font-size:40px;
+    font-weight:600;
+    z-index:10;
+}
+
+/* Main Container */
+.container{
+    display:none;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    width:90%;
+    max-width:500px;
+    box-shadow:0 0 40px rgba(0,0,0,0.4);
+    animation: fadeIn 2s ease-in-out;
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+#typedName{
+    font-size:26px;
+    font-weight:600;
+    color:#fff;
+    border-right:3px solid white;
+    display:inline-block;
+    padding-right:5px;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:15px;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff416c;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff416c;
+    color:white;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    color:white;
+    animation:float 6s linear infinite;
+    font-size:20px;
+}
+
+@keyframes float{
+    0%{transform:translateY(0) rotate(0); opacity:1;}
+    100%{transform:translateY(-100vh) rotate(360deg); opacity:0;}
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(-20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:480px){
+    .container{
+        padding:25px;
+    }
+    h1{
+        font-size:22px;
+    }
+    #typedName{
+        font-size:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Intro Countdown -->
+<div id="intro">
+    <div id="introCount">5</div>
+    <div style="font-size:18px;margin-top:10px;">Something Special is Coming ❤️</div>
+</div>
+
+<!-- Main Content -->
+<div class="container" id="mainContent">
+    <h1>Happy Propose Day ❤️</h1>
+    <div id="typedName"></div>
+
+    <p>
+        The day you entered my life, everything changed beautifully.  
+        Your smile feels like home, your voice is my favorite sound,  
+        and your presence is my biggest blessing.  
+        I don’t promise perfection, but I promise loyalty, love and forever.  
+        <br><br>
+        <strong>I Love You So Much Riya ❤️</strong>
+    </p>
+
+    <button onclick="love()">Say Yes 💕</button>
+</div>
+
+<script>
+
+// 5 Second Intro Countdown
+let introTime = 5;
+let introInterval = setInterval(function(){
+    introTime--;
+    document.getElementById("introCount").innerHTML = introTime;
+
+    if(introTime <= 0){
+        clearInterval(introInterval);
+        document.getElementById("intro").style.display="none";
+        document.getElementById("mainContent").style.display="block";
+        typing();
+    }
+},1000);
+
+// Typing Effect
+const name = "Riya Rawat ❤️";
+let i = 0;
+function typing(){
+    if(i < name.length){
+        document.getElementById("typedName").innerHTML += name.charAt(i);
+        i++;
+        setTimeout(typing,100);
+    }
+}
+
+// Button
+function love(){
+    alert("You just made me the happiest person alive ❤️✨");
+}
+
+// Floating Hearts
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = Math.random()*20 + 10 + "px";
+    heart.style.animationDuration = Math.random()*3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
